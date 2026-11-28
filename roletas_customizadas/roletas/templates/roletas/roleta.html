@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'roletas/roletas.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h1>{{roleta.nome}}</h1>
+    <div class="roleta-container-btn">
+        <div>
+            <label for="toggle_sound">som:</label>
+            <input class="toggle" type="checkbox" name="sound" id="toggle_sound">
+        </div>
+        <button class="btn-alternative roleta-container-buttons" onclick="window.location.href=''">
+            <span class="theme-icon-edit" aria-hidden="true"></span>
+        </button>
+    </div>
+    <section class="roleta-container" aria-label="Roleta {{ roleta.nome }}">
+        <!-- Conteúdo da roleta -->
+    </section>
+    <button class="btn-main" type="button">{{roleta.texto_botao_giro}}</button>
+    <p>{{roleta.descricao}}</p>
+{% endblock %}

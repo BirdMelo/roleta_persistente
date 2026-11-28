@@ -7,6 +7,8 @@ app_name = 'roletas'
 urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('cadastro/', views.register, name='cadastro'),
-    # path('roleta/', views.roleta, name='roleta'),
+    path('roleta/<int:pk>/editar/', views.register, name='editar'),
+    path('roleta/<int:pk>/excluir/', views.excluir, name='excluir'),
+    path('roleta/<int:id>', views.roleta, name='roleta'),
     # path('alterar/', views.alterar, name='alterar')
 ]

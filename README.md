@@ -9,7 +9,7 @@
 **Instituição:** Centro Universitário de Brasilia  
 **Curso:** Análise e Desenvolvimento  
 **Disciplina:** Desenvolvimento Web  
-**Turma / Semestre:** 2025.4  
+**Turma / Semestre:** 2026.2  
 **Professor(a):** Felippe Pires Ferreira  
 **Status do projeto:** [Protótipo / MVP / Em desenvolvimento / Concluído]  
 
@@ -362,6 +362,7 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
+| `0.3.0` | [2026-11-28] | feat: crud roleta |
 | `0.3.0` | [2026-11-18] | desenvolvimento de boa tarde do app de roletas, faltando a página de roletas |
 | `0.2.0` | [2026-11-14] | app/accounts com as views prontas para a conexão com app/roletas |
 | `0.1.2` | [2026-10-10] | Atualização da documentação |

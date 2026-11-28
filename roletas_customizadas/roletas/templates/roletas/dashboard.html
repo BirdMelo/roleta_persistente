@@ -16,17 +16,34 @@
             <p class="empty_list">ADICIONE UMA NOVA ROLETA</p>
         {% else %}
             {% for roleta in roletas %}
-                <a class="a-container-roletas" href="">
-                    <p>{{roleta.nome}}</p>
+                <div class="container-roletas">
+                    <a href="{% url 'roletas:roleta' roleta.id %}">
+                        <p>{{roleta.nome}}</p>
+                    </a>
                     <div>
-                        <button class="btn-warning roleta-container-buttons">
-                            <span class="theme-icon-delete" aria-hidden="true"></span>
-                        </button>
-                        <button class="btn-alternative roleta-container-buttons">
+                        <form
+                            method="post"
+                            action="{% url 'roletas:excluir' roleta.id %}"
+                            onsubmit="return confirm('Tem certeza que deseja excluir esta roleta?')"
+                        >
+                            {% csrf_token %}
+                            <button
+                                class="btn-warning roleta-container-buttons"
+                                type="submit"
+                                aria-label="Excluir {{ roleta.nome }}"
+                            >
+                                <span class="theme-icon-delete" aria-hidden="true"></span>
+                            </button>
+                        </form>
+                        <a 
+                            class="btn-alternative roleta-container-buttons"
+                            href="{% url 'roletas:editar' roleta.id %}"
+                            aria-label="Editar {{ roleta.nome }}"
+                        >
                             <span class="theme-icon-edit" aria-hidden="true"></span>
-                        </button>
+                        </a>
                     </div>
-                </a>
+                </div>
             {% endfor %}
         {% endif %}
     </section>

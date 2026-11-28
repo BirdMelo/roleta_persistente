@@ -35,6 +35,9 @@
     padding: 16px;
     gap: 8px;
 }
+.item-form[hidden] {
+    display: none;
+}
 
 /* FIELDSET */
 .items-fieldset {
@@ -123,9 +126,14 @@ legend {
     padding: 0;
     border-radius: 50%;
     box-shadow: none;
+    cursor: pointer;
+}
+a.roleta-container-buttons {
+    color: var(--btn-text-color);
+    text-decoration: none;
 }
 
-/* TOGGLE DE REMOVER FATIA */
+/* TOGGLE */
 
 .toggle {
     appearance: none;
@@ -191,7 +199,7 @@ legend {
     align-items: center;
     gap: 16px;
 }
-.a-container-roletas {
+.container-roletas {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -203,15 +211,28 @@ legend {
     box-shadow: 0px 0px 10px var(--select-color);
     width: 100%;
 }
-.a-container-roletas > div {
+.container-roletas > div {
     display: flex;
     justify-content: space-between;
     width: 100%;
     padding: 0px 16px;
 }
-.a-container-roletas > p {
+.container-roletas > a > p {
     color: var(--text-1-border-color);
     font-family: var(--title-buttons-font);
     font-weight: 700;
     font-size: 18px;
+}
+/* ROLETA */
+.roleta-container-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 345px;
+}
+.roleta-container-btn > div {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
 }
