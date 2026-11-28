@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block content %}
-    <h1>Nova Roleta</h1>
+    <h1>{% if is_editing %}Editar Roleta{% else %}Nova Roleta{% endif %}</h1>
     <form action="" method="post">
         {% csrf_token %}
         <!-- <h2>Roleta</h2> -->
@@ -46,8 +46,14 @@
             {{ item_formset.management_form }}
 
             {% for item_form in item_formset %}
-                <details class="item-form" {% if forloop.first %}open{% endif %}>
+                <details
+                    class="item-form"
+                    {% if item_form.DELETE.value %}hidden{% endif %}
+                    {% if forloop.first %}open{% endif %}
+                >
                     <summary>Item {{ forloop.counter }}</summary>
+                    {{ item_form.id }}
+                    {{ item_form.DELETE.as_hidden }}
 
                     <div class="fieldset-container">
                         <div class="fieldset-block">
@@ -74,6 +80,8 @@
             <template id="item-form-template">
                 <details class="item-form">
                     <summary>Item __numero__</summary>
+                    {{ item_formset.empty_form.id }}
+                    {{ item_formset.empty_form.DELETE.as_hidden }}
 
                     <div class="fieldset-container">
                         <div class="fieldset-block">
@@ -103,7 +111,13 @@
             </button>
         </div>
         <hr>
-        <button class="btn-main" type="submit">Criar Roleta</button>
-        <a href="{% url 'roletas:dashboard' %}">Cancelar</a>
+        <button class="btn-main" type="submit">
+            {% if is_editing %}Salvar alterações{% else %}Criar Roleta{% endif %}
+        </button>
+        {% if is_editing %}
+            <a href="{% url 'roletas:roleta' roleta.id %}">Cancelar</a>
+        {% else %}
+            <a href="{% url 'roletas:dashboard' %}">Cancelar</a>
+        {% endif %}
     </form>
 {% endblock %}

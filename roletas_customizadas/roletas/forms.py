@@ -65,6 +65,10 @@ class RoletaForm(forms.ModelForm):
             'remover_fatia_sorteada'
         ]
 
+    def clean_texto_botao_giro(self):
+        texto = self.cleaned_data.get('texto_botao_giro')
+        return texto.strip() if texto and texto.strip() else 'Girar!'
+
 class ItemRoletaForm(forms.ModelForm):
     texto = forms.CharField(
         label='*Item',
@@ -119,5 +123,5 @@ ItemRoletaFormSet = inlineformset_factory(
     extra=0,
     min_num=2,
     validate_min=True,
-    can_delete=False
+    can_delete=True
 )
