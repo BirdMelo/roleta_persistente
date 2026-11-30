@@ -3,7 +3,7 @@
 > Substitua os trechos entre colchetes `[ ]` pelas informações reais do trabalho. Remova esta nota e as demais orientações em *itálico* antes da entrega.
 
 [![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-0.3.0-blue)]()
+[![Versão](https://img.shields.io/badge/versão-0.4.0-blue)]()
 [![Licença](https://img.shields.io/badge/licença-acadêmica-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasilia  
@@ -233,34 +233,36 @@ Documentação completa da API: [link para Swagger, Postman ou `docs/api.md`]
 
 ## 8. Como executar
 
-*Preencha com os comandos reais do projeto para que outra pessoa consiga reproduzir o ambiente.*
-
 ### Pré-requisitos
 
-- [Ex.: Git]
-- [Ex.: Python 3.12+]
-- [Ex.: Node.js 20+]
-- [Ex.: Docker]
+- Python 3.13+
+- Git
 
 ### Instalação e execução
 
-```bash
-# 1. Clonar o repositório
-git clone [URL_DO_REPOSITORIO]
-cd [NOME_DA_PASTA]
+Na raiz do repositório, crie e ative o ambiente virtual. No Prompt de Comando do Windows:
 
-# 2. Instalar dependências
-pip install -r requirements.txt
-
-# 3. Configurar variáveis de ambiente
-cp .env.example .env
-# edite o arquivo .env com as credenciais locais
-
-# 4. Executar a aplicação
-[comando de execução]
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
-**Acesso local:** [Ex.: http://localhost:3000]
+Instale o Taskipy uma vez e execute a tarefa de configuração:
+
+```cmd
+python -m pip install taskipy
+task setup
+```
+
+A tarefa instala as dependências de `requirements.txt` e aplica as migrações do banco. O Django já está incluído nesse arquivo.
+
+Para iniciar o servidor:
+
+```cmd
+python roletas_customizadas\manage.py runserver
+```
+
+**Acesso local:** http://127.0.0.1:8000/
 
 ### Implantação (quando houver)
 
@@ -362,6 +364,7 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
+| `0.4.0` | [2026-11-30] | Perfil acessivel pelo header - Nova função de preparação de ambiente |
 | `0.3.0` | [2026-11-28] | feat: crud roleta |
 | `0.3.0` | [2026-11-18] | desenvolvimento de boa tarde do app de roletas, faltando a página de roletas |
 | `0.2.0` | [2026-11-14] | app/accounts com as views prontas para a conexão com app/roletas |

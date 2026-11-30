@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roletas_custimizadas"
-version = "0.3.0"
+version = "0.4.0"
 description = "Uma descrição curta do meu projeto Python"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -20,4 +20,5 @@ dynamic = ["dependencies", "optional-dependencies"]
 dependencies = {file = ["requirements.txt"]}
 
 [tool.taskipy.tasks]
+setup = "python -m pip install -r requirements.txt && python roletas_customizadas/manage.py migrate"
 version_update = "python roletas_customizadas/manage.py version_update"
