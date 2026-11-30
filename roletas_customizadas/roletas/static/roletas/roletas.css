@@ -173,13 +173,6 @@ a.roleta-container-buttons {
 
 /* ICONES */
 
-.theme-icon-edit, .theme-icon-delete {
-    display: inline-block;
-    width: 24px;
-    height: 24px;
-    background-color: var(--btn-text-color);
-}
-
 .theme-icon-edit {
     mask: url("../images/edit/edit_dark_mode.svg") center / contain no-repeat;
     -webkit-mask: url("../images/edit/edit_dark_mode.svg") center / contain no-repeat;

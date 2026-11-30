@@ -45,6 +45,16 @@ header {
     padding: 16px;
     align-items: center;
 }
+header > div {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+}
+
+.logo {
+    width: 100px;
+}
 
 /* DARK MODE */
 
@@ -190,4 +200,17 @@ a {
 
     mask: url("{% static 'images/dark_mode.svg' %}") center / contain no-repeat;
     -webkit-mask: url("{% static 'images/dark_mode.svg' %}") center / contain no-repeat;
+}
+
+/* ICONS */
+
+.icons {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-color: var(--text-1-border-color);
+}
+.theme-icon-perfil {
+    mask: url("images/account/account_dark_mode.svg") center / contain no-repeat;
+    -webkit-mask: url("images/account/account_dark_mode.svg") center / contain no-repeat;
 }

@@ -1,6 +1,7 @@
 const btn = document.getElementById('btn-dark-mode');
 const html = document.documentElement;
 const img = btn.querySelector('img');
+const logo = document.getElementsByClassName('logo')[0]
 
 const temaUsuario = html.dataset.theme;
 const temaArmazenado = localStorage.getItem('theme');
@@ -15,9 +16,11 @@ function atualizarIcone() {
     if (html.dataset.theme === 'dark') {
         img.src = img.dataset.light;
         img.alt = 'modo claro';
+        logo.src = logo.dataset.light;
     } else {
         img.src = img.dataset.dark;
         img.alt = 'modo escuro';
+        logo.src = logo.dataset.dark
     }
 }
 
