@@ -3,7 +3,7 @@
 > Substitua os trechos entre colchetes `[ ]` pelas informações reais do trabalho. Remova esta nota e as demais orientações em *itálico* antes da entrega.
 
 [![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-0.4.0-blue)]()
+[![Versão](https://img.shields.io/badge/versão-0.5.0-blue)]()
 [![Licença](https://img.shields.io/badge/licença-acadêmica-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasilia  
@@ -364,6 +364,7 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
+| `0.5.0` | [2026-12-01] | Roleda desenvolvida |
 | `0.4.0` | [2026-11-30] | Perfil acessivel pelo header - Nova função de preparação de ambiente |
 | `0.3.0` | [2026-11-28] | feat: crud roleta |
 | `0.3.0` | [2026-11-18] | desenvolvimento de boa tarde do app de roletas, faltando a página de roletas |
