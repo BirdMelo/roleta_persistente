@@ -103,7 +103,7 @@ class RoletaForm(forms.ModelForm):
 class ItemRoletaForm(forms.ModelForm):
     texto = forms.CharField(
         label='*Item',
-        max_length=45,
+        max_length=22,
         required=True,
         widget=forms.TextInput(attrs={
             'placeholder': 'Texto para aparecer na roleta',

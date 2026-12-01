@@ -14,9 +14,13 @@
             <label for="toggle_sound">som:</label>
             <input class="toggle" type="checkbox" name="sound" id="toggle_sound">
         </div>
-        <button class="btn-alternative roleta-container-buttons" onclick="window.location.href=''">
+        <a 
+            class="btn-alternative roleta-container-buttons"
+            href="{% url 'roletas:editar' roleta.id %}"
+            aria-label="Editar {{ roleta.nome }}"
+        >
             <span class="icons theme-icon-edit" aria-hidden="true"></span>
-        </button>
+        </a>
     </div>
     <section
         class="wheel-panel"
@@ -35,6 +39,12 @@
                 aria-label="Roleta com as opções de {{ roleta.nome }}"
             ></canvas>
         </div>
+        <audio
+            id="wheel-spin-sound"
+            src="{% static 'sound/roleta_sound.m4a' %}"
+            preload="auto"
+            hidden
+        ></audio>
         <form id="wheel-csrf-form" hidden>
             {% csrf_token %}
         </form>

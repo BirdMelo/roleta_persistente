@@ -5,6 +5,8 @@
     const resetButton = document.querySelector('#wheel-reset-button');
     const result = document.querySelector('#wheel-result');
     const remaining = document.querySelector('#wheel-remaining');
+    const soundToggle = document.querySelector('input[name="sound"]');
+    const spinSound = document.querySelector('#wheel-spin-sound');
     const csrfInput = document.querySelector(
         '#wheel-csrf-form [name="csrfmiddlewaretoken"]'
     );
@@ -29,6 +31,7 @@
     let items = JSON.parse(itemsElement.textContent);
     let rotation = 0;
     let spinning = false;
+    let wheelAnimating = false;
 
     function normalizeAngle(angle) {
         return ((angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
@@ -55,6 +58,31 @@
         const blue = parseInt(value.slice(4, 6), 16);
         const brightness = (red * 299 + green * 587 + blue * 114) / 1000;
         return brightness > 160 ? '#1F1B2E' : '#FFF9F0';
+    }
+
+    function updateSpinSound() {
+        if (!spinSound) {
+            return;
+        }
+
+        if (spinning && wheelAnimating && soundToggle && soundToggle.checked) {
+            spinSound.loop = true;
+            if (spinSound.paused) {
+                spinSound.currentTime = 0;
+                spinSound.play().catch((error) => {
+                    if (error.name !== 'AbortError') {
+                        console.error(
+                            'Não foi possível reproduzir o som da roleta.',
+                            error
+                        );
+                    }
+                });
+            }
+            return;
+        }
+
+        spinSound.pause();
+        spinSound.currentTime = 0;
     }
 
     function drawWheel() {
@@ -113,19 +141,26 @@
             context.lineWidth = 2;
             context.stroke();
 
-            const labelRadius = radius * 0.64;
+            const labelRadius = radius * 0.9;
             const labelX = center + Math.cos(middle) * labelRadius;
             const labelY = center + Math.sin(middle) * labelRadius;
+            const normalizedMiddle = normalizeAngle(middle);
+            const isLeftSide = normalizedMiddle > Math.PI / 2
+                && normalizedMiddle < Math.PI * 3 / 2;
             context.fillStyle = textColor(itemColor(item));
             context.font = `600 ${fontSize}px Nunito, sans-serif`;
-            context.textAlign = 'center';
             context.textBaseline = 'middle';
+            context.save();
+            context.translate(labelX, labelY);
+            context.rotate(middle + (isLeftSide ? Math.PI : 0));
+            context.textAlign = isLeftSide ? 'left' : 'right';
             context.fillText(
                 item.texto,
-                labelX,
-                labelY,
-                Math.max(24, radius * 0.52)
+                0,
+                0,
+                Math.max(24, radius * 0.72)
             );
+            context.restore();
             accumulatedWeight += weight;
         });
 
@@ -202,6 +237,8 @@
     }
 
     function animateTo(endRotation) {
+        wheelAnimating = true;
+        updateSpinSound();
         return new Promise((resolve) => {
             const startRotation = rotation;
             const duration = 4800;
@@ -225,6 +262,8 @@
 
                 rotation = normalizeAngle(rotation);
                 drawWheel();
+                wheelAnimating = false;
+                updateSpinSound();
                 resolve();
             }
 
@@ -296,6 +335,8 @@
             }
         } finally {
             spinning = false;
+            wheelAnimating = false;
+            updateSpinSound();
             updateWheelState();
         }
     });
@@ -326,6 +367,9 @@
         }
     });
 
+    if (soundToggle) {
+        soundToggle.addEventListener('change', updateSpinSound);
+    }
     window.addEventListener('resize', drawWheel);
     const themeObserver = new MutationObserver(drawWheel);
     themeObserver.observe(document.documentElement, {
