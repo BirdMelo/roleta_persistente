@@ -98,6 +98,15 @@ legend {
     border: none;
     border-radius: 50%;
 }
+.theme-color-field {
+    flex-wrap: wrap;
+}
+.theme-color-field .theme-color-default {
+    margin-left: 8px;
+}
+.theme-color-field .theme-color-default:disabled {
+    cursor: not-allowed;
+}
 
 /* BOTÕES PARA ADICIONAR E EXCLUIR ITEM */
 
@@ -173,13 +182,6 @@ a.roleta-container-buttons {
 
 /* ICONES */
 
-.theme-icon-edit, .theme-icon-delete {
-    display: inline-block;
-    width: 24px;
-    height: 24px;
-    background-color: var(--btn-text-color);
-}
-
 .theme-icon-edit {
     mask: url("../images/edit/edit_dark_mode.svg") center / contain no-repeat;
     -webkit-mask: url("../images/edit/edit_dark_mode.svg") center / contain no-repeat;
@@ -235,4 +237,54 @@ a.roleta-container-buttons {
     flex-direction: row;
     gap: 8px;
     align-items: center;
+}
+
+/* RODA DA ROLETA */
+.wheel-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 520px);
+}
+.wheel-frame {
+    position: relative;
+    width: min(82vw, 460px);
+    aspect-ratio: 1;
+}
+.wheel-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.wheel-pointer {
+    position: absolute;
+    z-index: 1;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 28px solid var(--warning-color);
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 35%));
+}
+.wheel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+#wheel-spin-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.wheel-result,
+.wheel-remaining {
+    text-align: center;
+}
+.wheel-result {
+    min-height: 24px;
+    font-weight: 700;
 }

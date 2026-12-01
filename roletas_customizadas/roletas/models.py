@@ -2,6 +2,9 @@ from django.db import models
 from django.core.validators import MinLengthValidator, MinValueValidator, MaxValueValidator
 from accounts.models import Usuario
 
+DEFAULT_ROULETTE_BORDER_COLOR = '#6C3CE9'
+
+
 class Roleta(models.Model):
     usuario = models.ForeignKey(
         Usuario,
@@ -14,7 +17,13 @@ class Roleta(models.Model):
     som_giro_enabled = models.BooleanField(null=False, default=False)
     efeito_enabled = models.BooleanField(null=False, default=False)
     texto_botao_giro = models.CharField(max_length=45, null=False, default='Girar!')
-    cor_bg = models.CharField(max_length=7, validators=[MinLengthValidator(7)], null=False, default='#6C3CE9')
+    cor_bg = models.CharField(
+        max_length=7,
+        validators=[MinLengthValidator(7)],
+        null=False,
+        default=DEFAULT_ROULETTE_BORDER_COLOR
+    )
+    cor_bg_customizada = models.BooleanField(default=False, editable=False)
     remover_fatia_sorteada = models.BooleanField(null=False,default=False)
 
     class Meta:
