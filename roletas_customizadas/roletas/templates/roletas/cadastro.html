@@ -5,6 +5,7 @@
 {% block links %}
     <link rel="stylesheet" href="{% static 'roletas/roletas.css' %}">
     <script src="{% static 'roletas/scripts/itensCadastro.js' %}" defer></script>
+    <script src="{% static 'roletas/scripts/coresTema.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -29,10 +30,13 @@
                 {{roleta_form.texto_botao_giro}}
                 {{roleta_form.texto_botao_giro.errors}}
             </div>
-            <div class="fieldset-block fieldset-block-inline">
+            <div class="fieldset-block fieldset-block-inline theme-color-field" data-theme-color="--select-color">
                 {{roleta_form.cor_bg.label_tag}}
                 {{roleta_form.cor_bg}}
                 {{roleta_form.cor_bg.errors}}
+                {{roleta_form.usar_cor_padrao}}
+                {{roleta_form.usar_cor_padrao.label_tag}}
+                {{roleta_form.usar_cor_padrao.errors}}
             </div>
             <div class="fieldset-block fieldset-block-inline">
                 {{roleta_form.remover_fatia_sorteada.label_tag}}
@@ -62,10 +66,13 @@
                             {{ item_form.texto.errors }}
                         </div>
 
-                        <div class="fieldset-block fieldset-block-inline">
+                        <div class="fieldset-block fieldset-block-inline theme-color-field" data-theme-color="--container-color">
                             {{ item_form.cor_bg.label_tag }}
                             {{ item_form.cor_bg }}
                             {{ item_form.cor_bg.errors }}
+                            {{ item_form.usar_cor_padrao }}
+                            {{ item_form.usar_cor_padrao.label_tag }}
+                            {{ item_form.usar_cor_padrao.errors }}
                         </div>
 
                         <div class="fieldset-block fieldset-block-inline">
@@ -89,9 +96,11 @@
                             {{ item_formset.empty_form.texto }}
                         </div>
 
-                        <div class="fieldset-block fieldset-block-inline">
+                        <div class="fieldset-block fieldset-block-inline theme-color-field" data-theme-color="--container-color">
                             {{ item_formset.empty_form.cor_bg.label_tag }}
                             {{ item_formset.empty_form.cor_bg }}
+                            {{ item_formset.empty_form.usar_cor_padrao }}
+                            {{ item_formset.empty_form.usar_cor_padrao.label_tag }}
                         </div>
 
                         <div class="fieldset-block fieldset-block-inline">

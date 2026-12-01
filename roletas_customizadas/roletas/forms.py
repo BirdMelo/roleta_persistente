@@ -1,5 +1,5 @@
 from django import forms
-from .models import Roleta, ItemRoleta
+from .models import DEFAULT_ROULETTE_BORDER_COLOR, Roleta, ItemRoleta
 from django.core.validators import MinLengthValidator
 from django.forms import inlineformset_factory
 
@@ -35,7 +35,7 @@ class RoletaForm(forms.ModelForm):
         })
     )
     cor_bg = forms.CharField(
-        label='Cor de fundo',
+        label='Cor da borda da roleta',
         max_length=7,
         validators=[MinLengthValidator(7)],
         required=False,
@@ -44,7 +44,14 @@ class RoletaForm(forms.ModelForm):
             'class': 'select_color',
             'id': 'roleta_select_color',
         }),
-        initial= '#6C3CE9'
+    )
+    usar_cor_padrao = forms.BooleanField(
+        label='Usar cor do tema',
+        required=False,
+        initial=True,
+        widget=forms.CheckboxInput(attrs={
+            'class': 'theme-color-default'
+        })
     )
     remover_fatia_sorteada = forms.BooleanField(
         label='Remover fatia sorteada',
@@ -65,6 +72,30 @@ class RoletaForm(forms.ModelForm):
             'remover_fatia_sorteada'
         ]
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields['usar_cor_padrao'].initial = (
+                not self.instance.cor_bg_customizada
+            )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get('usar_cor_padrao'):
+            cleaned_data['cor_bg'] = DEFAULT_ROULETTE_BORDER_COLOR
+        return cleaned_data
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        instance.cor_bg_customizada = not self.cleaned_data.get(
+            'usar_cor_padrao',
+            False
+        )
+        if commit:
+            instance.save()
+            self.save_m2m()
+        return instance
+
     def clean_texto_botao_giro(self):
         texto = self.cleaned_data.get('texto_botao_giro')
         return texto.strip() if texto and texto.strip() else 'Girar!'
@@ -81,7 +112,7 @@ class ItemRoletaForm(forms.ModelForm):
         })
     )
     cor_bg = forms.CharField(
-        label='cor de fundo',
+        label='Cor da fatia',
         max_length=7,
         validators=[MinLengthValidator(7)],
         required=False,
@@ -89,6 +120,14 @@ class ItemRoletaForm(forms.ModelForm):
             'type': 'color',
             'class': 'select_color',
             'id': 'item_select_color'
+        })
+    )
+    usar_cor_padrao = forms.BooleanField(
+        label='Usar cor do tema',
+        required=False,
+        initial=True,
+        widget=forms.CheckboxInput(attrs={
+            'class': 'theme-color-default'
         })
     )
     peso = forms.FloatField(
@@ -111,6 +150,16 @@ class ItemRoletaForm(forms.ModelForm):
     def clean_peso(self):
         peso = self.cleaned_data.get('peso')
         return peso if peso is not None else 1
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['usar_cor_padrao'].initial = self.instance.cor_bg is None
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get('usar_cor_padrao'):
+            cleaned_data['cor_bg'] = None
+        return cleaned_data
 
     class Meta:
         model = ItemRoleta

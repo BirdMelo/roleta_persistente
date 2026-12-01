@@ -4,6 +4,7 @@
 
 {% block links %}
     <link rel="stylesheet" href="{% static 'roletas/roletas.css' %}">
+    <script src="{% static 'roletas/scripts/roleta.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -17,9 +18,42 @@
             <span class="icons theme-icon-edit" aria-hidden="true"></span>
         </button>
     </div>
-    <section class="roleta-container" aria-label="Roleta {{ roleta.nome }}">
-        <!-- Conteúdo da roleta -->
+    <section
+        class="wheel-panel"
+        data-spin-url="{% url 'roletas:sortear' roleta.id %}"
+        data-reset-url="{% url 'roletas:reiniciar' roleta.id %}"
+        data-remove-winner="{{ roleta.remover_fatia_sorteada|yesno:'true,false' }}"
+        data-border-color="{{ wheel_border_color }}"
+        aria-label="Roleta {{ roleta.nome }}"
+    >
+        <div class="wheel-frame">
+            <span class="wheel-pointer" aria-hidden="true"></span>
+            <canvas
+                class="wheel-canvas"
+                id="wheel-canvas"
+                role="img"
+                aria-label="Roleta com as opções de {{ roleta.nome }}"
+            ></canvas>
+        </div>
+        <form id="wheel-csrf-form" hidden>
+            {% csrf_token %}
+        </form>
+        <div class="wheel-actions">
+            <button class="btn-main" id="wheel-spin-button" type="button">
+                {{ roleta.texto_botao_giro }}
+            </button>
+            <button
+                class="btn-alternative"
+                id="wheel-reset-button"
+                type="button"
+                hidden
+            >
+                Reiniciar opções
+            </button>
+        </div>
+        <p id="wheel-result" class="wheel-result" aria-live="polite"></p>
+        <p id="wheel-remaining" class="wheel-remaining"></p>
+        {{ wheel_items|json_script:"wheel-items-data" }}
     </section>
-    <button class="btn-main" type="button">{{roleta.texto_botao_giro}}</button>
     <p>{{roleta.descricao}}</p>
 {% endblock %}

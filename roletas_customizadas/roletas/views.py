@@ -5,13 +5,50 @@
 # com o models.py é só subistituir os importes e trocar
 # onde está escrito roletas por Roleta.objects.all()
 
+import math
+import random
+
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from roletas.forms import RoletaForm, ItemRoletaForm, ItemRoletaFormSet
-from roletas.models import *
+from roletas.models import Roleta
 from django.db import transaction
+
+
+def _wheel_session_key(roleta):
+    return f'roleta:{roleta.pk}:active_item_ids'
+
+
+def _active_wheel_items(request, roleta):
+    items = list(roleta.itens.all())
+    session_key = _wheel_session_key(roleta)
+
+    if not roleta.remover_fatia_sorteada:
+        request.session.pop(session_key, None)
+        return items
+
+    active_ids = request.session.get(session_key)
+    if active_ids is None:
+        return items
+
+    active_ids = set(active_ids)
+    return [item for item in items if item.pk in active_ids]
+
+
+def _wheel_item_data(items):
+    return [
+        {
+            'id': item.pk,
+            'texto': item.texto,
+            'cor_bg': item.cor_bg,
+            'peso': item.peso,
+        }
+        for item in items
+    ]
+
 
 @login_required(login_url='accounts:login')
 def dashboard(request):
@@ -77,8 +114,76 @@ def register(request, pk=None):
     )
 @login_required(login_url='accounts:login')
 def roleta(request, id):
-    try:
-        dados_roleta = Roleta.objects.get(id = id)
-    except:
-        pass
-    return render(request, 'roletas/roleta.html', {'roleta': dados_roleta})
+    dados_roleta = get_object_or_404(
+        request.user.roletas.prefetch_related('itens'),
+        pk=id
+    )
+    itens = _active_wheel_items(request, dados_roleta)
+    return render(
+        request,
+        'roletas/roleta.html',
+        {
+            'roleta': dados_roleta,
+            'wheel_items': _wheel_item_data(itens),
+            'wheel_border_color': (
+                dados_roleta.cor_bg if dados_roleta.cor_bg_customizada else ''
+            ),
+        }
+    )
+
+
+@login_required(login_url='accounts:login')
+@require_POST
+def sortear(request, pk):
+    roleta = get_object_or_404(request.user.roletas, pk=pk)
+    itens = _active_wheel_items(request, roleta)
+
+    if len(itens) < 2:
+        return JsonResponse(
+            {
+                'error': 'São necessários pelo menos 2 itens ativos para girar.',
+                'can_reset': roleta.remover_fatia_sorteada,
+                'items': _wheel_item_data(itens),
+            },
+            status=409
+        )
+
+    pesos = [item.peso for item in itens]
+    if any(not math.isfinite(peso) or peso <= 0 for peso in pesos):
+        return JsonResponse(
+            {'error': 'A roleta contém um peso inválido.'},
+            status=400
+        )
+
+    vencedor = random.choices(itens, weights=pesos, k=1)[0]
+    itens_restantes = itens
+    if roleta.remover_fatia_sorteada:
+        itens_restantes = [
+            item for item in itens
+            if item.pk != vencedor.pk
+        ]
+        request.session[_wheel_session_key(roleta)] = [
+            item.pk for item in itens_restantes
+        ]
+
+    return JsonResponse(
+        {
+            'items': _wheel_item_data(itens),
+            'winner': _wheel_item_data([vencedor])[0],
+            'remaining_items': _wheel_item_data(itens_restantes),
+        }
+    )
+
+
+@login_required(login_url='accounts:login')
+@require_POST
+def reiniciar(request, pk):
+    roleta = get_object_or_404(request.user.roletas, pk=pk)
+    request.session.pop(_wheel_session_key(roleta), None)
+    itens = list(roleta.itens.all())
+
+    return JsonResponse(
+        {
+            'items': _wheel_item_data(itens),
+        }
+    )
