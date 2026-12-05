@@ -3,7 +3,7 @@
 > Substitua os trechos entre colchetes `[ ]` pelas informações reais do trabalho. Remova esta nota e as demais orientações em *itálico* antes da entrega.
 
 [![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-0.5.0-blue)]()
+[![Versão](https://img.shields.io/badge/versão-1.0.0-blue)]()
 [![Licença](https://img.shields.io/badge/licença-acadêmica-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasilia  
@@ -279,10 +279,10 @@ python roletas_customizadas\manage.py runserver
 | Variável | Obrigatória | Descrição | Exemplo |
 | --- | --- | --- | --- |
 | `PORT` | Sim | Porta da aplicação | `3000` |
-| `DATABASE_URL` | Sim | Conexão com o banco | `postgresql://user:senha@localhost:5432/app` |
+| `DATABASE_URL` | Não (SQLite local é usado se ausente) | URL PostgreSQL do Supabase | `postgresql://...` |
 | `SECRET_KEY` | Sim | Chave de sessão / JWT | `[gerar localmente]` |
 
-Credenciais reais devem ficar apenas no arquivo `.env` (não versionado).
+O arquivo `.env` na raiz do repositório é carregado automaticamente. Configure nele a `DATABASE_URL` fornecida pelo Supabase; não publique credenciais. Após configurar a URL, aplique as migrações com `python roletas_customizadas\manage.py migrate`.
 
 ---
 
@@ -364,6 +364,7 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
+| `1.0.0` | [2026-12-05] | Versão 1.0 - Conexão com banco de dados |
 | `0.5.0` | [2026-12-01] | Roleda desenvolvida |
 | `0.4.0` | [2026-11-30] | Perfil acessivel pelo header - Nova função de preparação de ambiente |
 | `0.3.0` | [2026-11-28] | feat: crud roleta |
