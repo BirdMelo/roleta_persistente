@@ -3,7 +3,7 @@
 > Substitua os trechos entre colchetes `[ ]` pelas informações reais do trabalho. Remova esta nota e as demais orientações em *itálico* antes da entrega.
 
 [![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-1.0.0-blue)]()
+[![Versão](https://img.shields.io/badge/versão-1.0.1-blue)]()
 [![Licença](https://img.shields.io/badge/licença-acadêmica-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasilia  
@@ -264,11 +264,16 @@ python roletas_customizadas\manage.py runserver
 
 **Acesso local:** http://127.0.0.1:8000/
 
-### Implantação (quando houver)
+### Implantação no Render
 
-- **Ambiente:** [Ex.: Render, Railway, Vercel, servidor da instituição]
-- **URL de produção:** [https://...]
-- **Observações:** [Ex.: é necessário configurar as variáveis de ambiente no painel do provedor]
+Crie um banco PostgreSQL e um serviço Web conectado ao repositório. Configure o serviço com Python 3.13, diretório raiz em branco, e:
+
+```text
+Build Command: pip install -r requirements.txt && cd roletas_customizadas && python manage.py collectstatic --noinput && python manage.py migrate
+Start Command: cd roletas_customizadas && python -m gunicorn roletas_customizadas.wsgi:application
+```
+
+Vincule o banco PostgreSQL ao serviço para disponibilizar `DATABASE_URL` e configure as variáveis de ambiente indicadas abaixo. Não use `runserver` em produção.
 
 ---
 
@@ -278,11 +283,12 @@ python roletas_customizadas\manage.py runserver
 
 | Variável | Obrigatória | Descrição | Exemplo |
 | --- | --- | --- | --- |
-| `PORT` | Sim | Porta da aplicação | `3000` |
-| `DATABASE_URL` | Não (SQLite local é usado se ausente) | URL PostgreSQL do Supabase | `postgresql://...` |
-| `SECRET_KEY` | Sim | Chave de sessão / JWT | `[gerar localmente]` |
+| `SECRET_KEY` | Sim | Chave secreta do Django; gere uma no Render e não a publique | `[valor secreto]` |
+| `DEBUG` | Não (padrão `False`) | Ative somente em desenvolvimento local | `False` |
+| `ALLOWED_HOSTS` | Sim em produção | Hosts permitidos separados por vírgula | `seu-servico.onrender.com` |
+| `DATABASE_URL` | Não localmente | URL do PostgreSQL; SQLite é usado se ausente | `[URL interna do Render]` |
 
-O arquivo `.env` na raiz do repositório é carregado automaticamente. Configure nele a `DATABASE_URL` fornecida pelo Supabase; não publique credenciais. Após configurar a URL, aplique as migrações com `python roletas_customizadas\manage.py migrate`.
+O arquivo `.env` na raiz do repositório é carregado automaticamente para desenvolvimento local. Configure nele `SECRET_KEY` e, se necessário, `DEBUG=True`. No Render, configure as variáveis no painel do serviço; não publique chaves ou URLs com credenciais.
 
 ---
 
@@ -364,6 +370,7 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
+| `1.0.1` | [2026-12-05] | fix concertando conexão com render |
 | `1.0.0` | [2026-12-05] | Versão 1.0 - Conexão com banco de dados |
 | `0.5.0` | [2026-12-01] | Roleda desenvolvida |
 | `0.4.0` | [2026-11-30] | Perfil acessivel pelo header - Nova função de preparação de ambiente |
