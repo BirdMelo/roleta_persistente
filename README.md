@@ -3,7 +3,7 @@
 > Substitua os trechos entre colchetes `[ ]` pelas informações reais do trabalho. Remova esta nota e as demais orientações em *itálico* antes da entrega.
 
 [![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-1.0.2-blue)]()
+[![Versão](https://img.shields.io/badge/versão-1.0.3-blue)]()
 [![Licença](https://img.shields.io/badge/licença-acadêmica-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasilia  
@@ -370,6 +370,7 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
+| `1.0.3` | [2026-12-05] | fix concertando conexão com render - style theme-icon feito errado |
 | `1.0.2` | [2026-12-05] | fix concertando conexão com render - psycopg errado concertado |
 | `1.0.1` | [2026-12-05] | fix concertando conexão com render |
 | `1.0.0` | [2026-12-05] | Versão 1.0 - Conexão com banco de dados |
