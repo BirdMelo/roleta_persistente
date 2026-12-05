@@ -1,0 +1,1 @@
+"""Initialize the central Django project package."""

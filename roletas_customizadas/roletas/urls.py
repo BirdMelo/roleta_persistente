@@ -1,3 +1,5 @@
+"""URL routes for roulette management and draw actions."""
+
 from django.urls import path
 
 from . import views

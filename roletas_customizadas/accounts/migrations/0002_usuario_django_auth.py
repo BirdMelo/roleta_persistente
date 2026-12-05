@@ -1,8 +1,11 @@
+"""Add Django authentication fields to the custom user model."""
+
 import django.utils.timezone
 from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    """Add authentication metadata and rename account fields."""
 
     dependencies = [
         ('accounts', '0001_initial'),

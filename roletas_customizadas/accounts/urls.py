@@ -1,3 +1,5 @@
+"""URL routes for account registration, authentication, and profile pages."""
+
 from django.urls import path
 
 from . import views

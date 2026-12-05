@@ -1,8 +1,13 @@
+"""Forms for user registration, login, and password handling."""
+
 from django import forms
 
 from .models import Usuario
 
+
 class UsuarioForm(forms.ModelForm):
+    """Validate and save user account data."""
+
     password = forms.CharField(
         label='Senha',
         widget=forms.PasswordInput(attrs={
@@ -25,6 +30,7 @@ class UsuarioForm(forms.ModelForm):
         }
 
     def save(self, commit=True):
+        """Hash the submitted password and save the user when requested."""
         usuario = super().save(commit=False)
         usuario.set_password(self.cleaned_data['password'])
         if commit:
@@ -33,6 +39,8 @@ class UsuarioForm(forms.ModelForm):
 
 
 class LoginForm(forms.Form):
+    """Collect the username and password used to authenticate."""
+
     username = forms.CharField(
         label='Usuário',
         max_length=150,

@@ -1,3 +1,6 @@
+/**
+ * Draw and control the interactive roulette wheel on the roulette page.
+ */
 (() => {
     const panel = document.querySelector('.wheel-panel');
     const canvas = document.querySelector('#wheel-canvas');
@@ -33,24 +36,50 @@
     let spinning = false;
     let wheelAnimating = false;
 
+    /**
+     * Normalize an angle to the range from zero to one full turn.
+     * @param {number} angle - Angle in radians.
+     * @returns {number} Normalized angle in radians.
+     */
     function normalizeAngle(angle) {
         return ((angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     }
 
+    /**
+     * Read an item's configured drawing weight as a number.
+     * @param {Object} item - Roulette item data.
+     * @returns {number} Item weight.
+     */
     function itemWeight(item) {
         return Number(item.peso);
     }
 
+    /**
+     * Read a theme color, falling back when the CSS value is unavailable.
+     * @param {string} name - CSS custom-property name.
+     * @param {string} fallback - Color to use if the property is empty.
+     * @returns {string} Resolved color.
+     */
     function cssColor(name, fallback) {
         return getComputedStyle(document.documentElement)
             .getPropertyValue(name)
             .trim() || fallback;
     }
 
+    /**
+     * Resolve an item's color or use the current theme's default.
+     * @param {Object} item - Roulette item data.
+     * @returns {string} Item fill color.
+     */
     function itemColor(item) {
         return item.cor_bg || cssColor('--container-color', '#FFFFFF');
     }
 
+    /**
+     * Choose readable text based on the brightness of a hexadecimal color.
+     * @param {string} hex - Background color in hexadecimal notation.
+     * @returns {string} Dark or light text color.
+     */
     function textColor(hex) {
         const value = hex.replace('#', '');
         const red = parseInt(value.slice(0, 2), 16);
@@ -60,6 +89,10 @@
         return brightness > 160 ? '#1F1B2E' : '#FFF9F0';
     }
 
+    /**
+     * Start or stop the optional wheel sound based on current controls.
+     * @returns {void}
+     */
     function updateSpinSound() {
         if (!spinSound) {
             return;
@@ -85,6 +118,10 @@
         spinSound.currentTime = 0;
     }
 
+    /**
+     * Render all weighted item slices and the wheel's center and border.
+     * @returns {void}
+     */
     function drawWheel() {
         const bounds = canvas.getBoundingClientRect();
         if (!bounds.width) {
@@ -190,6 +227,10 @@
         context.fill();
     }
 
+    /**
+     * Update button availability, remaining-item count, and status text.
+     * @returns {void}
+     */
     function updateWheelState() {
         const canSpin = items.length >= 2 && !spinning;
         spinButton.disabled = !canSpin;
@@ -209,6 +250,11 @@
         }
     }
 
+    /**
+     * Calculate a rotation that places the selected item under the pointer.
+     * @param {number|string} winnerId - Identifier of the selected item.
+     * @returns {number} Target rotation in radians.
+     */
     function rotationForWinner(winnerId) {
         const totalWeight = items.reduce(
             (total, item) => total + itemWeight(item),
@@ -236,6 +282,11 @@
         throw new Error('O item sorteado não está na roleta.');
     }
 
+    /**
+     * Animate the wheel from its current rotation to the target rotation.
+     * @param {number} endRotation - Target rotation in radians.
+     * @returns {Promise<void>} Resolves when the animation finishes.
+     */
     function animateTo(endRotation) {
         wheelAnimating = true;
         updateSpinSound();
@@ -244,6 +295,11 @@
             const duration = 4800;
             let startTime;
 
+            /**
+             * Advance one animation frame and redraw the wheel.
+             * @param {number} timestamp - Current animation-frame timestamp.
+             * @returns {void}
+             */
             function animate(timestamp) {
                 if (startTime === undefined) {
                     startTime = timestamp;
@@ -271,6 +327,11 @@
         });
     }
 
+    /**
+     * Send a same-origin POST request and parse its JSON response.
+     * @param {string} url - Destination URL.
+     * @returns {Promise<Object>} Parsed response data.
+     */
     async function postJson(url) {
         const response = await fetch(url, {
             method: 'POST',

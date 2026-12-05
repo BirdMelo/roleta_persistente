@@ -1,3 +1,5 @@
+"""Update project version metadata and publish a corresponding Git tag."""
+
 import re
 import subprocess
 from datetime import datetime
@@ -6,15 +8,19 @@ from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
+    """Update the package version and synchronize its Git release tag."""
+
     help = "Atualiza a versão no pyproject.toml e no README.md"
 
     def add_arguments(self, parser):
+        """Register the new version and release description arguments."""
         parser.add_argument("versao", type=str, help="Nova versão (ex: 0.2.0)")
         parser.add_argument(
             "descricao", type=str, help="Descrição da alteração"
         )
 
     def handle(self, *args, **options):
+        """Update version files, create a commit and tag, and push them."""
         new_version = options["versao"]
         description = options["descricao"]
         current_date = datetime.now().strftime("%Y-%m-%d")
@@ -75,7 +81,7 @@ class Command(BaseCommand):
             )
             return
 
-        # 1. Atualizar APENAS a versão do projeto no pyproject.toml
+        # Prepare both file updates before writing either one.
         toml_content = toml_way.read_text(encoding="utf-8")
         toml_updated = re.sub(
             r'^(version\s*=\s*["\']).*?(["\'])',
@@ -84,14 +90,19 @@ class Command(BaseCommand):
             count=1,
             flags=re.MULTILINE,
         )
-        toml_way.write_text(toml_updated, encoding="utf-8")
 
-        # 2. Atualizar README.md
         readme_content = readme_way.read_text(encoding="utf-8")
 
         # Atualiza a Badge
         readme_updated = re.sub(
             r"(versão-)[^-\s]+(-blue)", rf"\g<1>{new_version}\2", readme_content
+        )
+        readme_updated = re.sub(
+            r"(\|\s*Vers[ãa]o documentada\s*\|\s*)\d+\.\d+\.\d+(\s*\|)",
+            rf"\g<1>{new_version}\2",
+            readme_updated,
+            count=1,
+            flags=re.IGNORECASE,
         )
 
         new_table_line = (
@@ -119,6 +130,7 @@ class Command(BaseCommand):
             )
             return
 
+        # Save only after the README version table has been validated.
         toml_way.write_text(toml_updated, encoding="utf-8")
         readme_way.write_text(readme_updated, encoding="utf-8")
 
