@@ -1,3 +1,5 @@
+"""Handle account registration, authentication, profile, and theme views."""
+
 from django.contrib.auth import authenticate, login as auth_login, logout
 from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import login_required
@@ -8,7 +10,9 @@ from .models import Usuario
 from django.contrib import messages
 import json
 
+
 def register(request):
+    """Create a user account and redirect to the login page."""
     if request.method == 'POST':
         form = UsuarioForm(request.POST)
 
@@ -19,7 +23,10 @@ def register(request):
         form = UsuarioForm()
 
     return render(request, 'accounts/cadastro.html', {'form': form})
+
+
 def login_view(request):
+    """Authenticate a submitted username and password."""
     if request.method == 'POST':
         form = LoginForm(request.POST)
 
@@ -44,10 +51,13 @@ def login_view(request):
 
 @login_required(login_url='accounts:login')
 def perfil_view(request):
+    """Render the authenticated user's profile page."""
     return render(request, 'accounts/perfil.html')
+
 
 @login_required(login_url='accounts:login')
 def alterar_usuario(request):
+    """Validate and save profile changes for the authenticated user."""
     usuario = request.user
     
     if request.method == 'POST':
@@ -66,6 +76,7 @@ def alterar_usuario(request):
 
 @login_required(login_url='accounts:login')
 def excluir_usuario(request):
+    """Log out and delete the authenticated user's account on confirmation."""
     usuario = request.user
     
     if request.method == 'POST':
@@ -78,6 +89,7 @@ def excluir_usuario(request):
 @login_required(login_url='accounts:login')
 @require_POST
 def atualizar_tema(request):
+    """Save the authenticated user's dark-mode preference."""
     dados = json.loads(request.body)
     usuario = request.user
     usuario.dark_mode = dados.get('dark_mode', False)

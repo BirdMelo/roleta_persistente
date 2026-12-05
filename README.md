@@ -135,13 +135,13 @@ O histórico consultado não especifica novas funcionalidades futuras. Próximas
 | Versão | Data | Descrição |
 | --- | --- | --- |
 | `1.0.5` | [2026-12-05] | atualização da documentação do projeto |
-| `1.0.3` | 2026-12-05 | Ajustes de conexão com Render |
-| `1.0.2` | 2026-12-05 | Correção da dependência PostgreSQL |
-| `1.0.1` | 2026-12-05 | Ajustes iniciais de conexão com Render |
-| `1.0.0` | 2026-12-05 | Conexão com banco de dados |
-| `0.5.0` | 2026-12-01 | Implementação da roleta interativa |
-| `0.4.0` | 2026-11-30 | Acesso ao perfil e preparação do ambiente |
-| `0.3.0` | 2026-11-28 | Operações de criação, edição e exclusão de roletas |
+| `1.0.3` | [2026-12-05] | Ajustes de conexão com Render |
+| `1.0.2` | [2026-12-05] | Correção da dependência PostgreSQL |
+| `1.0.1` | [2026-12-05] | Ajustes iniciais de conexão com Render |
+| `1.0.0` | [2026-12-05] | Conexão com banco de dados |
+| `0.5.0` | [2026-12-01] | Implementação da roleta interativa |
+| `0.4.0` | [2026-11-30] | Acesso ao perfil e preparação do ambiente |
+| `0.3.0` | [2026-11-28] | Operações de criação, edição e exclusão de roletas |
 
 ## Uso de inteligência artificial
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-"""Django's command-line utility for administrative tasks."""
+"""Provide the command-line entry point for Django administration."""
 import os
 import sys
 
 
 def main():
-    """Run administrative tasks."""
+    """Run a Django management command from the command line."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'roletas_customizadas.settings')
     try:
         from django.core.management import execute_from_command_line

@@ -1,8 +1,15 @@
+/**
+ * Add, remove, and renumber item forms in the roulette editor.
+ */
 const itensFieldset = document.querySelector('.items-fieldset');
 const template = document.querySelector('#item-form-template');
 const totalForms = document.querySelector('input[name$="-TOTAL_FORMS"]');
 const minimoItens = 2;
 
+/**
+ * Append a new item form to the roulette editor.
+ * @returns {void}
+ */
 function adicionarItem() {
     const indice = Number(totalForms.value);
     const novoHtml = template.innerHTML
@@ -24,6 +31,10 @@ function adicionarItem() {
     });
 }
 
+/**
+ * Remove the last visible item, respecting the minimum item count.
+ * @returns {void}
+ */
 function removerItem() {
     const itens = Array.from(itensFieldset.querySelectorAll('.item-form'))
         .filter((item) => !item.hidden);
@@ -52,6 +63,10 @@ function removerItem() {
     renumerarItens();
 }
 
+/**
+ * Update visible item headings to match their current order.
+ * @returns {void}
+ */
 function renumerarItens() {
     const itens = Array.from(itensFieldset.querySelectorAll('.item-form'))
         .filter((item) => !item.hidden);

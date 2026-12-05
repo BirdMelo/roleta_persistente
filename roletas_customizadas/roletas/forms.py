@@ -1,9 +1,13 @@
+"""Forms for roulette settings and the roulette's item formset."""
+
 from django import forms
 from .models import DEFAULT_ROULETTE_BORDER_COLOR, Roleta, ItemRoleta
 from django.core.validators import MinLengthValidator
 from django.forms import inlineformset_factory
 
 class RoletaForm(forms.ModelForm):
+    """Validate roulette settings and custom border-color preferences."""
+
     nome = forms.CharField(
         label='*Nome',
         max_length=100,
@@ -73,6 +77,7 @@ class RoletaForm(forms.ModelForm):
         ]
 
     def __init__(self, *args, **kwargs):
+        """Set the color preference based on the existing roulette."""
         super().__init__(*args, **kwargs)
         if self.instance.pk:
             self.fields['usar_cor_padrao'].initial = (
@@ -80,12 +85,14 @@ class RoletaForm(forms.ModelForm):
             )
 
     def clean(self):
+        """Apply the theme's default border color when selected."""
         cleaned_data = super().clean()
         if cleaned_data.get('usar_cor_padrao'):
             cleaned_data['cor_bg'] = DEFAULT_ROULETTE_BORDER_COLOR
         return cleaned_data
 
     def save(self, commit=True):
+        """Save the roulette and whether its border color is customized."""
         instance = super().save(commit=False)
         instance.cor_bg_customizada = not self.cleaned_data.get(
             'usar_cor_padrao',
@@ -97,10 +104,14 @@ class RoletaForm(forms.ModelForm):
         return instance
 
     def clean_texto_botao_giro(self):
+        """Normalize an empty button label to the default text."""
         texto = self.cleaned_data.get('texto_botao_giro')
         return texto.strip() if texto and texto.strip() else 'Girar!'
 
+
 class ItemRoletaForm(forms.ModelForm):
+    """Validate roulette item text, color, and draw weight."""
+
     texto = forms.CharField(
         label='*Item',
         max_length=22,
@@ -148,14 +159,17 @@ class ItemRoletaForm(forms.ModelForm):
     )
 
     def clean_peso(self):
+        """Use a weight of one when no weight was submitted."""
         peso = self.cleaned_data.get('peso')
         return peso if peso is not None else 1
 
     def __init__(self, *args, **kwargs):
+        """Set the item color preference from its current value."""
         super().__init__(*args, **kwargs)
         self.fields['usar_cor_padrao'].initial = self.instance.cor_bg is None
 
     def clean(self):
+        """Clear the custom color when the theme color is selected."""
         cleaned_data = super().clean()
         if cleaned_data.get('usar_cor_padrao'):
             cleaned_data['cor_bg'] = None

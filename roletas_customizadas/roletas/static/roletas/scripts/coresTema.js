@@ -1,4 +1,11 @@
+/**
+ * Synchronize custom color controls with the active interface theme.
+ */
 (() => {
+    /**
+     * Enable or disable custom color inputs and refresh their theme colors.
+     * @returns {void}
+     */
     function atualizarCores() {
         document.querySelectorAll('.theme-color-field').forEach((grupo) => {
             const campoCor = grupo.querySelector('input[type="color"]');

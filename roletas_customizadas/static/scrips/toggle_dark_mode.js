@@ -1,3 +1,6 @@
+/**
+ * Toggle the interface theme and persist it for the current user.
+ */
 const btn = document.getElementById('btn-dark-mode');
 const html = document.documentElement;
 const img = btn.querySelector('img');
@@ -12,6 +15,10 @@ if (html.dataset.authenticated === 'true') {
     html.dataset.theme = temaArmazenado;
 }
 
+/**
+ * Update the theme toggle and logo images for the active theme.
+ * @returns {void}
+ */
 function atualizarIcone() {
     if (html.dataset.theme === 'dark') {
         img.src = img.dataset.light;
@@ -24,6 +31,11 @@ function atualizarIcone() {
     }
 }
 
+/**
+ * Read a named cookie value from the current document.
+ * @param {string} nome - Cookie name to retrieve.
+ * @returns {string} Decoded cookie value, or an empty string if absent.
+ */
 function obterCookie(nome) {
     const cookie = document.cookie
         .split('; ')
