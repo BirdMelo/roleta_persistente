@@ -25,13 +25,6 @@
     --title-buttons-font: "Fredoka", sans-serif;
     --text-font: "Nunito", sans-serif;
 }
-*:focus-visible {
-    outline: 2px solid var(--info-color);
-    outline-offset: 2px;
-}
-*:focus {
-    text-decoration: overline var(--info-color);
-}
 
 body {
     background-color: var(--background-color);
