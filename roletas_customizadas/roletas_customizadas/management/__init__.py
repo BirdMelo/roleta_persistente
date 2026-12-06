@@ -1,1 +1,1 @@
-"""Register custom Django management commands."""
+"""Registrar comandos personalizados de gerenciamento do Django."""

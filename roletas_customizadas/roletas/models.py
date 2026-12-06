@@ -1,4 +1,4 @@
-"""Database models for saved roulettes and their items."""
+"""Modelos de banco de dados para roletas salvas e seus itens."""
 
 from django.db import models
 from django.core.validators import MinLengthValidator, MinValueValidator, MaxValueValidator
@@ -8,7 +8,7 @@ DEFAULT_ROULETTE_BORDER_COLOR = '#6C3CE9'
 
 
 class Roleta(models.Model):
-    """Store a user's roulette settings and ownership."""
+    """Armazenar as configurações da roleta e seu usuário proprietário."""
 
     usuario = models.ForeignKey(
         Usuario,
@@ -41,7 +41,7 @@ class Roleta(models.Model):
         ]
 
 class ItemRoleta(models.Model):
-    """Store the text, appearance, weight, and order of a roulette item."""
+    """Armazenar texto, aparência, peso e posição de um item da roleta."""
 
     roleta = models.ForeignKey(
         Roleta,

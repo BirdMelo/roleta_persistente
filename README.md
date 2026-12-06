@@ -8,7 +8,7 @@ Aplicação web acadêmica para criar, personalizar e girar roletas. As roletas 
 | Curso | Análise e Desenvolvimento |
 | Disciplina | Desenvolvimento Web |
 | Professor | Felippe Pires Ferreira |
-| Versão documentada | 1.0.5 |
+| Versão documentada | 1.0.6 |
 | Situação | Aplicação em desenvolvimento |
 
 ## Funcionalidades
@@ -134,6 +134,7 @@ O histórico consultado não especifica novas funcionalidades futuras. Próximas
 
 | Versão | Data | Descrição |
 | --- | --- | --- |
+| `1.0.6` | [2026-12-06] | fix: comentários dos arquivos .js e py em portugues |
 | `1.0.5` | [2026-12-05] | atualização da documentação do projeto |
 | `1.0.3` | [2026-12-05] | Ajustes de conexão com Render |
 | `1.0.2` | [2026-12-05] | Correção da dependência PostgreSQL |

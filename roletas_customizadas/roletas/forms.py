@@ -1,4 +1,4 @@
-"""Forms for roulette settings and the roulette's item formset."""
+"""Formulários para configurações da roleta e conjunto de itens."""
 
 from django import forms
 from .models import DEFAULT_ROULETTE_BORDER_COLOR, Roleta, ItemRoleta
@@ -6,7 +6,7 @@ from django.core.validators import MinLengthValidator
 from django.forms import inlineformset_factory
 
 class RoletaForm(forms.ModelForm):
-    """Validate roulette settings and custom border-color preferences."""
+    """Validar as configurações da roleta e a preferência de cor da borda."""
 
     nome = forms.CharField(
         label='*Nome',
@@ -77,7 +77,7 @@ class RoletaForm(forms.ModelForm):
         ]
 
     def __init__(self, *args, **kwargs):
-        """Set the color preference based on the existing roulette."""
+        """Definir a preferência de cor com base na roleta existente."""
         super().__init__(*args, **kwargs)
         if self.instance.pk:
             self.fields['usar_cor_padrao'].initial = (
@@ -85,14 +85,14 @@ class RoletaForm(forms.ModelForm):
             )
 
     def clean(self):
-        """Apply the theme's default border color when selected."""
+        """Aplicar a cor de borda padrão do tema quando selecionada."""
         cleaned_data = super().clean()
         if cleaned_data.get('usar_cor_padrao'):
             cleaned_data['cor_bg'] = DEFAULT_ROULETTE_BORDER_COLOR
         return cleaned_data
 
     def save(self, commit=True):
-        """Save the roulette and whether its border color is customized."""
+        """Salvar a roleta e indicar se a cor de sua borda é personalizada."""
         instance = super().save(commit=False)
         instance.cor_bg_customizada = not self.cleaned_data.get(
             'usar_cor_padrao',
@@ -104,13 +104,13 @@ class RoletaForm(forms.ModelForm):
         return instance
 
     def clean_texto_botao_giro(self):
-        """Normalize an empty button label to the default text."""
+        """Usar o texto padrão quando o rótulo do botão estiver vazio."""
         texto = self.cleaned_data.get('texto_botao_giro')
         return texto.strip() if texto and texto.strip() else 'Girar!'
 
 
 class ItemRoletaForm(forms.ModelForm):
-    """Validate roulette item text, color, and draw weight."""
+    """Validar o texto, a cor e o peso de sorteio do item da roleta."""
 
     texto = forms.CharField(
         label='*Item',
@@ -159,17 +159,17 @@ class ItemRoletaForm(forms.ModelForm):
     )
 
     def clean_peso(self):
-        """Use a weight of one when no weight was submitted."""
+        """Usar peso igual a um quando nenhum peso for informado."""
         peso = self.cleaned_data.get('peso')
         return peso if peso is not None else 1
 
     def __init__(self, *args, **kwargs):
-        """Set the item color preference from its current value."""
+        """Definir a preferência de cor do item com base no valor atual."""
         super().__init__(*args, **kwargs)
         self.fields['usar_cor_padrao'].initial = self.instance.cor_bg is None
 
     def clean(self):
-        """Clear the custom color when the theme color is selected."""
+        """Limpar a cor personalizada quando a cor do tema for selecionada."""
         cleaned_data = super().clean()
         if cleaned_data.get('usar_cor_padrao'):
             cleaned_data['cor_bg'] = None

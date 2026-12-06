@@ -1,4 +1,4 @@
-"""Handle account registration, authentication, profile, and theme views."""
+"""Process cadastro, autenticação, perfil e preferências de tema."""
 
 from django.contrib.auth import authenticate, login as auth_login, logout
 from django.shortcuts import redirect, render
@@ -12,7 +12,7 @@ import json
 
 
 def register(request):
-    """Create a user account and redirect to the login page."""
+    """Criar uma conta de usuário e redirecionar para a página de login."""
     if request.method == 'POST':
         form = UsuarioForm(request.POST)
 
@@ -26,7 +26,7 @@ def register(request):
 
 
 def login_view(request):
-    """Authenticate a submitted username and password."""
+    """Autenticar o nome de usuário e a senha enviados."""
     if request.method == 'POST':
         form = LoginForm(request.POST)
 
@@ -51,13 +51,13 @@ def login_view(request):
 
 @login_required(login_url='accounts:login')
 def perfil_view(request):
-    """Render the authenticated user's profile page."""
+    """Exibir a página de perfil do usuário autenticado."""
     return render(request, 'accounts/perfil.html')
 
 
 @login_required(login_url='accounts:login')
 def alterar_usuario(request):
-    """Validate and save profile changes for the authenticated user."""
+    """Validar e salvar alterações no perfil do usuário autenticado."""
     usuario = request.user
     
     if request.method == 'POST':
@@ -76,7 +76,7 @@ def alterar_usuario(request):
 
 @login_required(login_url='accounts:login')
 def excluir_usuario(request):
-    """Log out and delete the authenticated user's account on confirmation."""
+    """Encerrar a sessão e excluir a conta após confirmação do usuário."""
     usuario = request.user
     
     if request.method == 'POST':
@@ -89,7 +89,7 @@ def excluir_usuario(request):
 @login_required(login_url='accounts:login')
 @require_POST
 def atualizar_tema(request):
-    """Save the authenticated user's dark-mode preference."""
+    """Salvar a preferência de modo escuro do usuário autenticado."""
     dados = json.loads(request.body)
     usuario = request.user
     usuario.dark_mode = dados.get('dark_mode', False)

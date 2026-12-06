@@ -1,5 +1,5 @@
 /**
- * Draw and control the interactive roulette wheel on the roulette page.
+ * Desenhar e controlar a roleta interativa na página da roleta.
  */
 (() => {
     const panel = document.querySelector('.wheel-panel');
@@ -37,28 +37,28 @@
     let wheelAnimating = false;
 
     /**
-     * Normalize an angle to the range from zero to one full turn.
-     * @param {number} angle - Angle in radians.
-     * @returns {number} Normalized angle in radians.
+     * Ajustar um ângulo para o intervalo de zero a uma volta completa.
+     * @param {number} angle - Ângulo em radianos.
+     * @returns {number} Ângulo normalizado em radianos.
      */
     function normalizeAngle(angle) {
         return ((angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     }
 
     /**
-     * Read an item's configured drawing weight as a number.
-     * @param {Object} item - Roulette item data.
-     * @returns {number} Item weight.
+     * Obter como número o peso de sorteio configurado para um item.
+     * @param {Object} item - Dados do item da roleta.
+     * @returns {number} Peso do item.
      */
     function itemWeight(item) {
         return Number(item.peso);
     }
 
     /**
-     * Read a theme color, falling back when the CSS value is unavailable.
-     * @param {string} name - CSS custom-property name.
-     * @param {string} fallback - Color to use if the property is empty.
-     * @returns {string} Resolved color.
+     * Obter uma cor do tema ou usar o valor alternativo se ela não existir.
+     * @param {string} name - Nome da propriedade personalizada do CSS.
+     * @param {string} fallback - Cor usada quando a propriedade está vazia.
+     * @returns {string} Cor definida.
      */
     function cssColor(name, fallback) {
         return getComputedStyle(document.documentElement)
@@ -67,18 +67,18 @@
     }
 
     /**
-     * Resolve an item's color or use the current theme's default.
-     * @param {Object} item - Roulette item data.
-     * @returns {string} Item fill color.
+     * Obter a cor do item ou usar a cor padrão do tema atual.
+     * @param {Object} item - Dados do item da roleta.
+     * @returns {string} Cor de preenchimento do item.
      */
     function itemColor(item) {
         return item.cor_bg || cssColor('--container-color', '#FFFFFF');
     }
 
     /**
-     * Choose readable text based on the brightness of a hexadecimal color.
-     * @param {string} hex - Background color in hexadecimal notation.
-     * @returns {string} Dark or light text color.
+     * Escolher uma cor de texto legível conforme o brilho da cor de fundo.
+     * @param {string} hex - Cor de fundo em formato hexadecimal.
+     * @returns {string} Cor de texto clara ou escura.
      */
     function textColor(hex) {
         const value = hex.replace('#', '');
@@ -90,7 +90,7 @@
     }
 
     /**
-     * Start or stop the optional wheel sound based on current controls.
+     * Iniciar ou parar o som opcional conforme os controles atuais.
      * @returns {void}
      */
     function updateSpinSound() {
@@ -119,7 +119,7 @@
     }
 
     /**
-     * Render all weighted item slices and the wheel's center and border.
+     * Desenhar as fatias ponderadas dos itens, o centro e a borda da roleta.
      * @returns {void}
      */
     function drawWheel() {
@@ -228,7 +228,7 @@
     }
 
     /**
-     * Update button availability, remaining-item count, and status text.
+     * Atualizar os botões, a quantidade de itens restantes e o status.
      * @returns {void}
      */
     function updateWheelState() {
@@ -251,9 +251,9 @@
     }
 
     /**
-     * Calculate a rotation that places the selected item under the pointer.
-     * @param {number|string} winnerId - Identifier of the selected item.
-     * @returns {number} Target rotation in radians.
+     * Calcular a rotação que posiciona o item sorteado sob o indicador.
+     * @param {number|string} winnerId - Identificador do item sorteado.
+     * @returns {number} Rotação de destino em radianos.
      */
     function rotationForWinner(winnerId) {
         const totalWeight = items.reduce(
@@ -283,9 +283,9 @@
     }
 
     /**
-     * Animate the wheel from its current rotation to the target rotation.
-     * @param {number} endRotation - Target rotation in radians.
-     * @returns {Promise<void>} Resolves when the animation finishes.
+     * Animar a roleta da posição atual até a rotação de destino.
+     * @param {number} endRotation - Rotação de destino em radianos.
+     * @returns {Promise<void>} Resolvida ao término da animação.
      */
     function animateTo(endRotation) {
         wheelAnimating = true;
@@ -296,8 +296,8 @@
             let startTime;
 
             /**
-             * Advance one animation frame and redraw the wheel.
-             * @param {number} timestamp - Current animation-frame timestamp.
+             * Avançar um quadro da animação e redesenhar a roleta.
+             * @param {number} timestamp - Horário do quadro atual da animação.
              * @returns {void}
              */
             function animate(timestamp) {
@@ -328,9 +328,9 @@
     }
 
     /**
-     * Send a same-origin POST request and parse its JSON response.
-     * @param {string} url - Destination URL.
-     * @returns {Promise<Object>} Parsed response data.
+     * Enviar uma solicitação POST para a mesma origem e ler a resposta JSON.
+     * @param {string} url - Endereço de destino.
+     * @returns {Promise<Object>} Dados da resposta interpretados.
      */
     async function postJson(url) {
         const response = await fetch(url, {

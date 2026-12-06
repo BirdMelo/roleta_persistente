@@ -1,4 +1,4 @@
-"""Tests for roulette pages, forms, and weighted draw behavior."""
+"""Testes das páginas, formulários e sorteios ponderados de roleta."""
 
 from unittest.mock import patch
 
@@ -11,10 +11,10 @@ from roletas.models import ItemRoleta, Roleta
 
 
 class WheelSpinTests(TestCase):
-    """Verify key behaviors of roulette setup and drawing."""
+    """Verificar comportamentos importantes da configuração e do sorteio."""
 
     def setUp(self):
-        """Create an authenticated owner, roulette, and two test items."""
+        """Criar um proprietário autenticado, uma roleta e dois itens de teste."""
         self.user = Usuario.objects.create_user(
             username='wheel-owner',
             password='test-password'
@@ -38,7 +38,7 @@ class WheelSpinTests(TestCase):
         self.client.force_login(self.user)
 
     def test_wheel_page_renders_canvas_and_saved_items(self):
-        """Render the wheel canvas and its saved items."""
+        """Exibir a área de desenho da roleta e seus itens salvos."""
         response = self.client.get(
             reverse('roletas:roleta', args=[self.roleta.pk])
         )
@@ -52,7 +52,7 @@ class WheelSpinTests(TestCase):
         )
 
     def test_wheel_page_uses_custom_border_color_when_enabled(self):
-        """Expose a customized roulette border color to the page."""
+        """Disponibilizar na página a cor personalizada da borda da roleta."""
         self.roleta.cor_bg = '#123456'
         self.roleta.cor_bg_customizada = True
         self.roleta.save(update_fields=['cor_bg', 'cor_bg_customizada'])
@@ -64,7 +64,7 @@ class WheelSpinTests(TestCase):
         self.assertContains(response, 'data-border-color="#123456"')
 
     def test_roleta_form_keeps_theme_default_unless_custom_color_is_selected(self):
-        """Keep the theme border color when its default is selected."""
+        """Manter a cor de borda do tema quando o padrão for selecionado."""
         form = RoletaForm(data={
             'nome': 'Nova roleta',
             'cor_bg': '#123456',
@@ -78,7 +78,7 @@ class WheelSpinTests(TestCase):
         self.assertEqual(roleta.cor_bg, '#6C3CE9')
 
     def test_roleta_form_saves_a_custom_border_color(self):
-        """Save a custom border color when the user selects one."""
+        """Salvar uma cor de borda personalizada quando selecionada."""
         form = RoletaForm(data={
             'nome': 'Roleta personalizada',
             'cor_bg': '#123456',
@@ -91,7 +91,7 @@ class WheelSpinTests(TestCase):
         self.assertEqual(roleta.cor_bg, '#123456')
 
     def test_item_form_uses_theme_default_when_no_custom_color_is_selected(self):
-        """Leave the item color unset when the theme color is selected."""
+        """Manter a cor do item vazia quando a cor do tema for selecionada."""
         form = ItemRoletaForm(data={
             'texto': 'Nova opção',
             'cor_bg': '#123456',
@@ -105,7 +105,7 @@ class WheelSpinTests(TestCase):
         self.assertIsNone(item.cor_bg)
 
     def test_item_form_saves_a_custom_slice_color(self):
-        """Save a custom color for a roulette item."""
+        """Salvar uma cor personalizada para um item da roleta."""
         form = ItemRoletaForm(data={
             'texto': 'Opção personalizada',
             'cor_bg': '#123456',
@@ -119,7 +119,7 @@ class WheelSpinTests(TestCase):
 
     @patch('roletas.views.random.choices')
     def test_spin_uses_item_weights(self, choices):
-        """Pass configured item weights to the random selection."""
+        """Enviar os pesos configurados dos itens para o sorteio aleatório."""
         choices.return_value = [self.item_b]
 
         response = self.client.post(
@@ -132,7 +132,7 @@ class WheelSpinTests(TestCase):
 
     @patch('roletas.views.random.choices')
     def test_removed_item_is_session_only_and_can_be_reset(self, choices):
-        """Remove winners only for the session and allow resetting the list."""
+        """Remover ganhadores apenas da sessão e permitir restaurar a lista."""
         self.roleta.remover_fatia_sorteada = True
         self.roleta.save(update_fields=['remover_fatia_sorteada'])
         choices.return_value = [self.item_a]
@@ -160,7 +160,7 @@ class WheelSpinTests(TestCase):
         self.assertEqual(len(response.json()['items']), 2)
 
     def test_user_cannot_spin_another_users_wheel(self):
-        """Prevent an authenticated user from drawing another user's wheel."""
+        """Impedir que o usuário autenticado sorteie na roleta de outra pessoa."""
         other_user = Usuario.objects.create_user(
             username='other-owner',
             password='test-password'

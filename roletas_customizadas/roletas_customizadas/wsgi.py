@@ -1,4 +1,4 @@
-"""Expose the WSGI application entry point for deployment servers."""
+"""Disponibilizar a aplicação WSGI para servidores de implantação."""
 
 import os
 

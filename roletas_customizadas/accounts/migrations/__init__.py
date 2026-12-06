@@ -1,1 +1,1 @@
-"""Database migrations for the accounts application."""
+"""Migrações do banco de dados da aplicação de contas."""
