@@ -1,9 +1,9 @@
 /**
- * Synchronize custom color controls with the active interface theme.
+ * Sincronizar os controles de cores personalizadas com o tema ativo.
  */
 (() => {
     /**
-     * Enable or disable custom color inputs and refresh their theme colors.
+     * Ativar ou desativar campos de cor e atualizar as cores do tema.
      * @returns {void}
      */
     function atualizarCores() {

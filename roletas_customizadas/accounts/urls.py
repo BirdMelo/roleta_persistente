@@ -1,4 +1,4 @@
-"""URL routes for account registration, authentication, and profile pages."""
+"""Rotas para cadastro, autenticação e páginas de perfil das contas."""
 
 from django.urls import path
 

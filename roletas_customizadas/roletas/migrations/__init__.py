@@ -1,1 +1,1 @@
-"""Database migrations for the roulette application."""
+"""Migrações do banco de dados da aplicação de roletas."""

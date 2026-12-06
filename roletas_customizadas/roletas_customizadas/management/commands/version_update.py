@@ -1,4 +1,4 @@
-"""Update project version metadata and publish a corresponding Git tag."""
+"""Atualizar metadados da versão e publicar a tag Git correspondente."""
 
 import re
 import subprocess
@@ -8,19 +8,19 @@ from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
-    """Update the package version and synchronize its Git release tag."""
+    """Atualizar a versão do pacote e sincronizar sua tag de lançamento."""
 
     help = "Atualiza a versão no pyproject.toml e no README.md"
 
     def add_arguments(self, parser):
-        """Register the new version and release description arguments."""
+        """Registrar os argumentos de versão e descrição do lançamento."""
         parser.add_argument("versao", type=str, help="Nova versão (ex: 0.2.0)")
         parser.add_argument(
             "descricao", type=str, help="Descrição da alteração"
         )
 
     def handle(self, *args, **options):
-        """Update version files, create a commit and tag, and push them."""
+        """Atualizar arquivos da versão, criar commit e tag e enviá-los."""
         new_version = options["versao"]
         description = options["descricao"]
         current_date = datetime.now().strftime("%Y-%m-%d")
@@ -81,7 +81,7 @@ class Command(BaseCommand):
             )
             return
 
-        # Prepare both file updates before writing either one.
+        # Preparar as alterações dos dois arquivos antes de gravar qualquer um.
         toml_content = toml_way.read_text(encoding="utf-8")
         toml_updated = re.sub(
             r'^(version\s*=\s*["\']).*?(["\'])',
@@ -93,7 +93,7 @@ class Command(BaseCommand):
 
         readme_content = readme_way.read_text(encoding="utf-8")
 
-        # Atualiza a Badge
+        # Atualiza o selo da versão.
         readme_updated = re.sub(
             r"(versão-)[^-\s]+(-blue)", rf"\g<1>{new_version}\2", readme_content
         )
@@ -109,7 +109,7 @@ class Command(BaseCommand):
             f"| `{new_version}` | [{current_date}] | {description} |"
         )
 
-        # Regex específico para capturar o CABEÇALHO da tabela de versões + O DIVISOR
+        # Expressão regular para localizar o cabeçalho e a linha divisória da tabela.
         version_table_pattern = r"(\|\s*Vers[ãa]o\s*\|\s*Data\s*\|\s*Descri[çc][ãa]o\s*\|[\r\n]+\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|)"
 
         match = re.search(
@@ -130,7 +130,7 @@ class Command(BaseCommand):
             )
             return
 
-        # Save only after the README version table has been validated.
+        # Gravar somente após validar a tabela de versões do README.
         toml_way.write_text(toml_updated, encoding="utf-8")
         readme_way.write_text(readme_updated, encoding="utf-8")
 

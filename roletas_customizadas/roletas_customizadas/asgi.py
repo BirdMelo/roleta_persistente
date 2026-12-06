@@ -1,4 +1,4 @@
-"""Expose the ASGI application entry point for deployment servers."""
+"""Disponibilizar a aplicação ASGI para servidores de implantação."""
 
 import os
 

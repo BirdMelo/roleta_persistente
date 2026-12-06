@@ -1,4 +1,4 @@
-"""URL routes for roulette management and draw actions."""
+"""Rotas para gerenciamento de roletas e ações de sorteio."""
 
 from django.urls import path
 

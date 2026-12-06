@@ -1,4 +1,4 @@
-"""Render roulette pages and process authenticated roulette actions."""
+"""Exibir páginas de roleta e processar ações de usuários autenticados."""
 
 import math
 import random
@@ -14,12 +14,12 @@ from django.db import transaction
 
 
 def _wheel_session_key(roleta):
-    """Build the session key used to track active items for a roulette."""
+    """Montar a chave de sessão que identifica os itens ativos da roleta."""
     return f'roleta:{roleta.pk}:active_item_ids'
 
 
 def _active_wheel_items(request, roleta):
-    """Return the roulette items still active in the current session."""
+    """Retornar os itens da roleta ainda ativos na sessão atual."""
     items = list(roleta.itens.all())
     session_key = _wheel_session_key(roleta)
 
@@ -36,7 +36,7 @@ def _active_wheel_items(request, roleta):
 
 
 def _wheel_item_data(items):
-    """Serialize roulette items into values used by the wheel interface."""
+    """Converter os itens da roleta em dados usados pela interface."""
     return [
         {
             'id': item.pk,
@@ -50,7 +50,7 @@ def _wheel_item_data(items):
 
 @login_required(login_url='accounts:login')
 def dashboard(request):
-    """Render the authenticated user's roulette dashboard."""
+    """Exibir o painel de roletas do usuário autenticado."""
     roletas = request.user.roletas.all()
     return render(request, 'roletas/dashboard.html', {'roletas': roletas})
 
@@ -58,7 +58,7 @@ def dashboard(request):
 @login_required(login_url='accounts:login')
 @require_POST
 def excluir(request, pk):
-    """Delete one of the authenticated user's roulettes."""
+    """Excluir uma das roletas do usuário autenticado."""
     roleta = get_object_or_404(request.user.roletas, pk=pk)
     roleta.delete()
     return redirect('roletas:dashboard')
@@ -66,7 +66,7 @@ def excluir(request, pk):
 
 @login_required(login_url='accounts:login')
 def register(request, pk=None):
-    """Create or edit a roulette and its items from the submitted forms."""
+    """Criar ou editar uma roleta e seus itens com os formulários enviados."""
     roleta = None
     if pk is not None:
         roleta = get_object_or_404(request.user.roletas, pk=pk)
@@ -115,7 +115,7 @@ def register(request, pk=None):
     )
 @login_required(login_url='accounts:login')
 def roleta(request, id):
-    """Render a roulette page with its currently active items."""
+    """Exibir a página da roleta com os itens atualmente ativos."""
     dados_roleta = get_object_or_404(
         request.user.roletas.prefetch_related('itens'),
         pk=id
@@ -137,7 +137,7 @@ def roleta(request, id):
 @login_required(login_url='accounts:login')
 @require_POST
 def sortear(request, pk):
-    """Select a weighted winner and update session-only active items."""
+    """Sortear um item ponderado e atualizar os itens ativos na sessão."""
     roleta = get_object_or_404(request.user.roletas, pk=pk)
     itens = _active_wheel_items(request, roleta)
 
@@ -181,7 +181,7 @@ def sortear(request, pk):
 @login_required(login_url='accounts:login')
 @require_POST
 def reiniciar(request, pk):
-    """Restore all roulette items to the current session."""
+    """Restaurar todos os itens da roleta na sessão atual."""
     roleta = get_object_or_404(request.user.roletas, pk=pk)
     request.session.pop(_wheel_session_key(roleta), None)
     itens = list(roleta.itens.all())

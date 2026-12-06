@@ -1,5 +1,5 @@
 /**
- * Add, remove, and renumber item forms in the roulette editor.
+ * Adicionar, remover e renumerar formulários de itens no editor de roletas.
  */
 const itensFieldset = document.querySelector('.items-fieldset');
 const template = document.querySelector('#item-form-template');
@@ -7,7 +7,7 @@ const totalForms = document.querySelector('input[name$="-TOTAL_FORMS"]');
 const minimoItens = 2;
 
 /**
- * Append a new item form to the roulette editor.
+ * Adicionar um novo formulário de item ao editor de roletas.
  * @returns {void}
  */
 function adicionarItem() {
@@ -32,7 +32,7 @@ function adicionarItem() {
 }
 
 /**
- * Remove the last visible item, respecting the minimum item count.
+ * Remover o último item visível, respeitando a quantidade mínima de itens.
  * @returns {void}
  */
 function removerItem() {
@@ -64,7 +64,7 @@ function removerItem() {
 }
 
 /**
- * Update visible item headings to match their current order.
+ * Atualizar os títulos dos itens visíveis conforme a ordem atual.
  * @returns {void}
  */
 function renumerarItens() {

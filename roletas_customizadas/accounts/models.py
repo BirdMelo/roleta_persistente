@@ -1,4 +1,4 @@
-"""Custom user model and manager for the accounts application."""
+"""Modelo de usuário personalizado e gerenciador da aplicação de contas."""
 
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.db import models
@@ -6,10 +6,10 @@ from django.utils import timezone
 
 
 class UsuarioManager(BaseUserManager):
-    """Create user instances with Django-compatible password hashing."""
+    """Criar usuários usando a geração de hash de senha do Django."""
 
     def create_user(self, username, password=None, **extra_fields):
-        """Create and persist a user with a hashed password."""
+        """Criar e persistir um usuário com a senha protegida por hash."""
         if not username:
             raise ValueError('O usuário precisa de um nome de usuário.')
 
@@ -20,7 +20,7 @@ class UsuarioManager(BaseUserManager):
 
 
 class Usuario(AbstractBaseUser):
-    """Represent an account and its saved interface preferences."""
+    """Representar uma conta e suas preferências de interface salvas."""
 
     id = models.BigAutoField(primary_key=True)
     username = models.CharField(
@@ -43,5 +43,5 @@ class Usuario(AbstractBaseUser):
         ordering = ['username']
 
     def __str__(self):
-        """Return the account's display label."""
+        """Retornar o rótulo de exibição da conta."""
         return f'Usuário: {self.username}'

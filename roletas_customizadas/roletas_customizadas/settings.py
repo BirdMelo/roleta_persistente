@@ -1,4 +1,4 @@
-"""Configure Django apps, middleware, databases, and static assets."""
+"""Configurar aplicações, middlewares, bancos de dados e arquivos estáticos."""
 
 from pathlib import Path
 import os
@@ -7,14 +7,14 @@ import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# Montar caminhos do projeto a partir de BASE_DIR / 'subdiretório'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR.parent / '.env')
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+# Configurações rápidas de desenvolvimento: não usar em produção.
+# Consulte https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 SECRET_KEY = os.getenv('SECRET_KEY')
 if not SECRET_KEY:
@@ -32,7 +32,7 @@ ALLOWED_HOSTS = [
 ]
 
 
-# Application definition
+# Definição das aplicações
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -79,8 +79,8 @@ TEMPLATES = [
 WSGI_APPLICATION = 'roletas_customizadas.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+# Banco de dados
+# Consulte https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 if DATABASE_URL:
@@ -100,8 +100,8 @@ else:
     }
 
 
-# Password validation
-# https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
+# Validação de senhas
+# Consulte https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -119,8 +119,8 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
-# https://docs.djangoproject.com/en/6.1/topics/i18n/
+# Internacionalização
+# Consulte https://docs.djangoproject.com/en/6.1/topics/i18n/
 
 LANGUAGE_CODE = 'pt-br'
 
@@ -131,8 +131,8 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.1/howto/static-files/
+# Arquivos estáticos (CSS, JavaScript e imagens)
+# Consulte https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
@@ -148,8 +148,8 @@ STORAGES = {
     },
 }
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+# E-mail
+# Consulte https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
     'default': {

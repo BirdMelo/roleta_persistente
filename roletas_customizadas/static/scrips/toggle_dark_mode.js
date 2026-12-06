@@ -1,5 +1,5 @@
 /**
- * Toggle the interface theme and persist it for the current user.
+ * Alternar o tema da interface e salvá-lo para o usuário atual.
  */
 const btn = document.getElementById('btn-dark-mode');
 const html = document.documentElement;
@@ -16,7 +16,7 @@ if (html.dataset.authenticated === 'true') {
 }
 
 /**
- * Update the theme toggle and logo images for the active theme.
+ * Atualizar os ícones de tema e logotipo conforme o tema ativo.
  * @returns {void}
  */
 function atualizarIcone() {
@@ -32,9 +32,9 @@ function atualizarIcone() {
 }
 
 /**
- * Read a named cookie value from the current document.
- * @param {string} nome - Cookie name to retrieve.
- * @returns {string} Decoded cookie value, or an empty string if absent.
+ * Ler o valor de um cookie pelo nome no documento atual.
+ * @param {string} nome - Nome do cookie a ser consultado.
+ * @returns {string} Valor decodificado do cookie ou texto vazio se ausente.
  */
 function obterCookie(nome) {
     const cookie = document.cookie

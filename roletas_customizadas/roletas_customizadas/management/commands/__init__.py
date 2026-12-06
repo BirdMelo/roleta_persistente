@@ -1,1 +1,1 @@
-"""Collect project-specific Django management commands."""
+"""Reunir comandos de gerenciamento específicos do projeto."""
